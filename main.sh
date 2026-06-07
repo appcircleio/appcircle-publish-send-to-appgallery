@@ -8,6 +8,8 @@ curl -o "./$AC_APP_FILE_NAME" -k "$AC_APP_FILE_URL"
 
 bundle init
 mv "$AC_GEM_FILE" "Gemfile"
+bundle add multi_json
+
 bundle install
 mv "$AC_PLUGIN_FILE" "Pluginfile"
 mkdir fastlane
