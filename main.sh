@@ -8,16 +8,17 @@ curl -o "./$AC_APP_FILE_NAME" -k "$AC_APP_FILE_URL"
 
 bundle init
 mv "$AC_GEM_FILE" "Gemfile"
+# The Gemfile loads fastlane/Pluginfile, so it must be in place before Bundler runs
+mkdir fastlane
+mv "$AC_PLUGIN_FILE" "fastlane/Pluginfile"
 bundle add multi_json
 
 bundle install
-mv "$AC_PLUGIN_FILE" "Pluginfile"
-mkdir fastlane
 touch fastlane/Fastfile
 mv "$AC_FASTFILE_CONFIG" "fastlane/Fastfile"
 mv "$AC_API_KEY" "$AC_API_KEY_FILE_NAME"
-bundle exec fastlane add_plugin huawei_appgallery_connect
-bundle exec fastlane install_plugins
+# fastlane's update check calls rubygems.org directly, ignoring the Bundler mirror
+export FASTLANE_SKIP_UPDATE_CHECK=1
 bundle exec fastlane $AC_FASTLANE_PARAMS --verbose
 if [ $? -eq 0 ]
 then
